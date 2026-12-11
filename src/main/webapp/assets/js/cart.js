@@ -92,7 +92,6 @@ async function loadCartCards() {
                 renderCartTable(data.cartItems);
                 renderCartSummary(data.cartItems);
             } else {
-                // Cart is empty
                 const container = document.getElementById("cart");
                 if (container) {
 

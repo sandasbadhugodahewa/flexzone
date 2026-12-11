@@ -16,12 +16,10 @@ import lk.jiat.flexzone.util.AppUtil;
 
 @Path("/users")
 public class UserController {
-
     @IsUser
     @Path("/logout")
     @GET
     public Response logout(@Context HttpServletRequest request) {
-
         HttpSession httpSession = request.getSession(false);
         if (httpSession != null && httpSession.getAttribute("user") != null) {
             httpSession.invalidate();
@@ -31,7 +29,6 @@ public class UserController {
             return Response.status(Response.Status.BAD_REQUEST).build();
         }
     }
-
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
@@ -40,7 +37,6 @@ public class UserController {
         String responseJson = new UserService().addNewUser(userDTO);
         return Response.ok().entity(responseJson).build();
     }
-
     @Path("/login")
     @POST
     @Consumes(MediaType.APPLICATION_JSON)
@@ -50,7 +46,6 @@ public class UserController {
         String responseJson = new UserService().userLogin(userDTO, request);
         return Response.ok().entity(responseJson).build();
     }
-
     @POST
     @Path("/admin-login")
     @Consumes(MediaType.APPLICATION_JSON)
